@@ -171,3 +171,50 @@ D = A.T # транспонирование матрицы
 print(D)
 F = np.linalg.inv(A) # вычисление обратной матрицы
 print(F)
+
+# файл
+data = np.loadtxt("data.txt", delimiter=";")
+print(data[:,1:4])
+
+# ЗАДАНИЕ 2. Решение СЛУ
+def kramer(_a, _b):
+    det_a = np.linalg.det(_a)
+    l = len(_a[0])
+    if det_a == 0:
+        print("Решения не существует (определитель = 0).")
+        return
+    # print(_a, _b)
+    # print("=")
+    _x = []
+    for i in range(l):
+        temp_a = np.copy(_a)
+        temp_a[:, i] = _b
+        # print(temp_a)
+        # print("///")
+        temp_det = np.linalg.det(temp_a)
+        _x.append(temp_det/det_a)
+    return np.array(_x)
+print("Задание 2, Решение СЛУ")
+for _ in range(1,3+1):
+    # mx = np.loadtxt(f"lab0_slu_data{_}.txt",delimiter=";")[0]
+    with open(f"lab0_slu_data{_}.txt","r") as f:
+        n = int(f.readline())
+        A = []
+        b = []
+        for i in range(0,n):
+            a = list(map(int, f.readline().split(";")))
+            bx = a[-1]
+            a.pop()
+            # print(f"A: {a}; b: {bx}")
+            A.append(a)
+            b.append(bx)
+        A = np.array(A)
+        b = np.array(b)
+        print("встроенная функция numpy")
+        print(np.linalg.solve(A, b))
+        print("обратная матрица")
+        print(np.linalg.inv(A).dot(b))
+        print("метод крамера")
+        print(kramer(A, b))
+    print("---")
+
