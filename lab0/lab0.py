@@ -218,3 +218,17 @@ for _ in range(1,3+1):
         print(kramer(A, b))
     print("---")
 
+print("Задание 3")
+with open("lab0_zad3_data.csv", "r") as f:
+    n,m = map(int, f.readline().split(";"))
+    A = []
+    for i in range(n):
+        A.append(list(map(int, f.readline().split(";"))))
+    A = np.array(A)
+    print("Aт*A")
+    fs = A.T.dot(A)
+    print(fs)
+    print("(Aт*A)^-1 * Aт")
+    print((np.matrix(fs)**-1).dot(A.T))
+
+
