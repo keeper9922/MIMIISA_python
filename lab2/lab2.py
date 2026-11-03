@@ -35,8 +35,26 @@ with open("data_temp.csv", 'r') as csvfile:
         Y.append(list(map(float, i.split())))
     for _ in Y:
         print(_)
-Y = np.array(Y)
+Y = np.array(Y).T
 print(Y)
+half_indices = round(0.75*len(X))
+print(len(X))
+print(half_indices)
+indices = np.arange(len(X))
+np.random.shuffle(indices)
+train=indices[0:half_indices]
+test=indices[half_indices:]
+X_train = X[train]
+Y_train = Y[0][train]
+X_test = X[test]
+Y_test = Y[0][test]
+
+print("Train:", len(X_train), len(Y_train))
+print("Test:", len(X_test), len(Y_test))
+
+plt.scatter(X_train, Y_train, marker='x', color='red')
+plt.scatter(X_test, Y_test, marker='o', color='green')
+plt.show()
 # # разбиение на выборки случайным образом
 # indices = np.arange(len(X))
 # np.random.shuffle(indices)
