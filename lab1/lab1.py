@@ -8,7 +8,11 @@ Y = data[:,0]
 # print(len(X))
 # print(Y)
 # print(len(Y))
-A = np.array([[len(X), np.sum(X)], [np.sum(X), np.dot(X,X)]])
+A = np.array([
+    [len(X), np.sum(X)],
+    [np.sum(X), np.dot(X,X)]
+]
+)
 b = np.array([np.sum(Y), np.dot(X,Y)])
 a = np.linalg.inv(A).dot(b)
 print(a)
@@ -30,4 +34,9 @@ print(a)
 fig = plt.figure()
 ax = fig.add_subplot(111, projection='3d')
 ax.scatter(X[:,0], X[:,1], Y, s=12)
+x = np.linspace(min(X[:,0]), max(X[:,0]),10)
+y = np.linspace(min(X[:,1]), max(X[:,1]),10)
+xgrid, ygrid = np.meshgrid(x, y)
+zgrid = a[0] + a[1]*xgrid + a[2]*ygrid
+ax.plot_surface(xgrid, ygrid, zgrid, color='red')
 plt.show()
