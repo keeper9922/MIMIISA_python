@@ -62,11 +62,8 @@ new = np.loadtxt('otdih-idk.csv', delimiter = ',')
 X_train = data[:,:-1]
 Y_train = data[:,-1]
 X_test = new[:,0:2]
-print(X_train)
-print(Y_train)
-print(X_test)
 # вычисления по формуле
-Yn = np.zeros((len(Y_train), 3))
+Yn = np.zeros((len(Y_train), 2))
 for i in range(len(Y_train)):
     j1 = int(Y_train[i])
     Yn[i, j1] = 1
@@ -103,18 +100,6 @@ def knn(X, Y, x0, k):
         if Y[j] in best:
             return Y[j], near
 
-    # C = np.zeros(len(test))
-    # for i in range(len(test)):
-    #     inear = 0
-    #     d2near = np.dot(X[0] - test[i], X[0] - test[i])
-    #     for j in range(1, len(X)):
-    #         d2 = np.dot(X[j] - test[i], X[j] - test[i])
-    #         if d2 < d2near:
-    #             d2near = d2
-    #             inear = j
-    #     C[i] = Y[inear]
-    return C
-
 data = np.loadtxt('otdih-train.csv', delimiter = ',')
 new = np.loadtxt('otdih-idk.csv', delimiter = ',')
 test = new[:,0:2]
@@ -125,7 +110,7 @@ X1 = X[Y==1]
 Cl = np.zeros(len(test))
 for i in range(len(test)):
     Cl[i], near = knn(X, Y, test[i], K)
-    print(f'Клиент {i}: {test[i]}; соседи: {data[near, 0].astype(int)}\nКлассы соседей: {Y_train[near].astype(int)}; '
+    print(f'Клиент {i+10+1}: {test[i]}; соседи: {data[near, 0].astype(int)}\nКлассы соседей: {Y_train[near].astype(int)}; '
           f'Класс: {int(Cl[i])}')
 
 # 2
@@ -133,6 +118,7 @@ print('Iris')
 data = np.loadtxt('Iris.csv', delimiter = ',')
 X = data[:,0:-1]
 Y = data[:,-1]
+np.random.seed(1)
 indices = np.arange(len(X))
 np.random.shuffle(indices)
 train = indices[0:100]
@@ -143,12 +129,12 @@ Y_train_i = Y[train]
 X_test_i = X[test]
 Y_test_i = Y[test]
 
-C = np.zeros(len(test))
-for i in range(len(test)):
-    C[i], near = knn(X, Y, test[i], K)
-    print('Для пары ', test[i], ' класс: ', C[i])
+C = np.zeros(len(X_test_i))
+for i in range(len(X_test_i)):
+    C[i], near = knn(X_train_i, Y_train_i, X_test_i[i], K)
+    print('Для ', X_test_i[i], ' класс: ', C[i], ' верный: ', Y_test_i[i])
 n = len(X)
 N = len(X_train_i)
 err = np.sum(C != Y_test_i) / (n - N)
 print('ошибка:', err)
-print('Доля правильных ответов:', 100 * (1 - err))
+print('Доля правильных ответов:', 100 * (1 - err))
