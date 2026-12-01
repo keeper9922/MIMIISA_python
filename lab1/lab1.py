@@ -8,7 +8,11 @@ Y = data[:,0]
 # print(len(X))
 # print(Y)
 # print(len(Y))
-A = np.array([[len(X), np.sum(X)], [np.sum(X), np.dot(X,X)]])
+A = np.array([
+    [len(X), np.sum(X)],
+    [np.sum(X), np.dot(X,X)]
+]
+)
 b = np.array([np.sum(Y), np.dot(X,Y)])
 a = np.linalg.inv(A).dot(b)
 print(a)
